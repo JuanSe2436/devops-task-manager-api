@@ -62,6 +62,33 @@ docker run -p 8000:8000 devops-task-api:local
 docker compose up --build
 ```
 
+## Jenkins CI
+
+La Semana 2 agrega automatizacion CI con Jenkins y Docker Hub. Los archivos nuevos del pipeline son:
+
+```text
+jenkins/
+|-- Dockerfile
+|-- docker-compose.yml
+`-- docker-entrypoint.sh
+Jenkinsfile
+```
+
+Para levantar Jenkins localmente con Docker:
+
+```powershell
+cd jenkins
+docker compose up -d --build
+```
+
+Luego abre `http://localhost:8080` y completa:
+
+- Setup Wizard de Jenkins
+- plugins recomendados
+- plugins adicionales `Docker Pipeline`, `JUnit`, `Workspace Cleanup` y `Pipeline Stage View`
+- credencial `dockerhub-creds`
+- job tipo `Pipeline script from SCM`
+
 ## Endpoints
 
 - `GET /health`

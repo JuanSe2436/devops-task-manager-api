@@ -6,4 +6,4 @@ __pycache__/
 *.pyd
 tasks.db
 data/*.db
-
+test-report.xml
