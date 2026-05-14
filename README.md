@@ -89,6 +89,50 @@ Luego abre `http://localhost:8080` y completa:
 - credencial `dockerhub-creds`
 - job tipo `Pipeline script from SCM`
 
+## Kubernetes y Deploy
+
+La Semana 3 agrega orquestacion local en Kubernetes con Docker Desktop y un quinto stage `Deploy` en Jenkins.
+
+Archivos nuevos:
+
+```text
+k8s/
+|-- namespace.yaml
+|-- deployment.yaml
+|-- service.yaml
+|-- configmap.yaml
+`-- hpa.yaml
+```
+
+Antes de ejecutar el stage `Deploy`:
+
+1. Habilita Kubernetes en Docker Desktop.
+2. Verifica que exista `C:\\Users\\sebas\\.kube\\config`.
+3. Reconstruye Jenkins para que tenga `kubectl`:
+
+```powershell
+cd jenkins
+docker compose up -d --build
+```
+
+El pipeline ahora ejecuta:
+
+- `Checkout`
+- `Test`
+- `Build`
+- `Push`
+- `Deploy`
+
+Comandos de verificacion local:
+
+```powershell
+kubectl get pods -n devops-project
+kubectl get svc -n devops-project
+kubectl get hpa -n devops-project
+```
+
+La API desplegada debe responder en `http://localhost/health` y `http://localhost/docs`.
+
 ## Endpoints
 
 - `GET /health`
@@ -97,4 +141,3 @@ Luego abre `http://localhost:8080` y completa:
 - `GET /tasks/{id}`
 - `PUT /tasks/{id}`
 - `DELETE /tasks/{id}`
-

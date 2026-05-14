@@ -20,6 +20,11 @@ RUN apt-get update && \
     apt-get install -y python3 python3-pip python3-venv && \
     rm -rf /var/lib/apt/lists/*
 
+# kubectl for the Deploy stage against Docker Desktop Kubernetes
+RUN curl -fsSL "https://dl.k8s.io/release/$(curl -fsSL https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl" \
+        -o /usr/local/bin/kubectl && \
+    chmod +x /usr/local/bin/kubectl
+
 # Access to host Docker socket
 RUN groupadd -f docker && usermod -aG docker jenkins
 
